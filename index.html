@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى ملوكتيي ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe6eb 0%, #ffd1dc 50%, #f8bbd0 100%);
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* قلوب متطايرة في الخلفية */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(233, 30, 99, 0.25);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+
+    /* شاشة القفل (الباسورد) */
+    .lock-screen {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(216, 27, 96, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      transition: all 0.5s ease;
+    }
+
+    .lock-icon {
+      font-size: 46px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    .lock-title {
+      color: #c2185b;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .lock-subtitle {
+      color: #ad1457;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .passcode-display {
+      background: #fff0f5;
+      border: 2px solid #f48fb1;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #c2185b;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      direction: ltr;
+      transition: all 0.2s ease;
+    }
+
+    .passcode-display.shake {
+      animation: shake 0.4s ease;
+      border-color: #e53935;
+      background: #ffebee;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-8px); }
+    }
+
+    .error-msg {
+      color: #d81b60;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 20px;
+      margin-bottom: 14px;
+    }
+
+    /* لوحة الأرقام */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 280px;
+      margin: 0 auto 18px;
+      direction: ltr;
+    }
+
+    .key-btn {
+      background: #fff;
+      border: 1.5px solid #f8bbd0;
+      border-radius: 16px;
+      padding: 14px 0;
+      font-family: 'Cairo', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #c2185b;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(216, 27, 96, 0.08);
+      transition: all 0.15s ease;
+    }
+
+    .key-btn:hover {
+      background: #fce4ec;
+    }
+
+    .key-btn:active {
+      transform: scale(0.93);
+      background: #f8bbd0;
+    }
+
+    .key-btn.action-btn {
+      font-size: 16px;
+      background: #fff5f8;
+      color: #ad1457;
+    }
+
+    .key-btn.enter-btn {
+      background: linear-gradient(45deg, #e91e63, #ff4081);
+      color: white;
+      border: none;
+    }
+
+    .hint-btn {
+      background: transparent;
+      border: 1px dashed #ec407a;
+      color: #ad1457;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .hint-btn:hover {
+      background: #fce4ec;
+    }
+
+    .hint-text {
+      display: none;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #880e4f;
+      font-weight: 700;
+    }
+
+    /* شاشة الظرف */
+    .envelope-screen {
+      display: none;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-screen:hover {
+      transform: scale(1.03);
+    }
+
+    .envelope-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 40px 25px;
+      box-shadow: 0 20px 50px rgba(216, 27, 96, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .heart-seal {
+      width: 85px;
+      height: 85px;
+      background: linear-gradient(45deg, #e91e63, #ff4081);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 10px 25px rgba(233, 30, 99, 0.4);
+      animation: pulse 1.5s infinite;
+    }
+
+    .heart-seal span {
+      font-size: 40px;
+      color: white;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .envelope-title {
+      color: #c2185b;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .envelope-subtitle {
+      color: #ad1457;
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    /* بطاقة الرسالة */
+    .letter-screen {
+      display: none;
+      animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .letter-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 32px 24px 28px;
+      box-shadow: 0 25px 60px rgba(194, 24, 91, 0.25);
+      border: 2px solid #ffcdd2;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: linear-gradient(45deg, #f06292, #ec407a);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(236, 64, 122, 0.3);
+    }
+
+    .relock-btn {
+      background: #fce4ec;
+      border: 1px solid #f48fb1;
+      color: #c2185b;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .recipient {
+      font-size: 26px;
+      font-weight: 800;
+      color: #c2185b;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 4px rgba(194, 24, 91, 0.1);
+    }
+
+    .message-box {
+      background: #fff9fa;
+      border-radius: 20px;
+      padding: 22px 18px;
+      border: 1px dashed #f48fb1;
+      margin-bottom: 22px;
+    }
+
+    .message-text {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      line-height: 1.9;
+      color: #4a1525;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .signature-box {
+      margin-top: 10px;
+      padding-top: 15px;
+      border-top: 1px solid #fce4ec;
+    }
+
+    .signature {
+      font-size: 21px;
+      font-weight: 800;
+      color: #d81b60;
+      display: inline-block;
+    }
+
+    .love-btn {
+      margin-top: 22px;
+      background: linear-gradient(45deg, #e91e63, #ff4081);
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(233, 30, 99, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .love-btn:active {
+      transform: scale(0.95);
+    }
+
+    .sweet-toast {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #ad1457;
+      font-weight: 700;
+      min-height: 22px;
+      transition: opacity 0.3s;
+    }
+
+    /* قلوب متفجرة عند الضغط */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 24px;
+      animation: burstAnim 1.2s ease-out forwards;
+    }
+
+    @keyframes burstAnim {
+      0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <!-- شاشة القفل -->
+    <div class="lock-screen" id="lockScreen">
+      <div class="lock-icon">🔒❤️</div>
+      <div class="lock-title">رسالة سرية لـ ملوكتيي</div>
+      <div class="lock-subtitle">اكتبي الباسورد عشان تفتحي الرسالة ✨</div>
+
+      <div class="passcode-display" id="passcodeDisplay">••••</div>
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="keypad">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn action-btn" onclick="clearCode()">مسح</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn enter-btn" onclick="checkCode()">فتح</button>
+      </div>
+
+      <button class="hint-btn" onclick="toggleHint()">نسيتي الباسورد؟ دوسي هنا 💡</button>
+      <div class="hint-text" id="hintText">تلميح: تاريخنا المميز في الرسالة (812) ❤️</div>
+    </div>
+
+    <!-- شاشة الظرف -->
+    <div class="envelope-screen" id="envelopeScreen" onclick="openLetter()">
+      <div class="envelope-card">
+        <div class="heart-seal">
+          <span>💌</span>
+        </div>
+        <div class="envelope-title">اتفتح القفل يا ملوكتيي! ❤️</div>
+        <div class="envelope-subtitle">دوسي هنا عشان تقري رسالتك ✨</div>
+      </div>
+    </div>
+
+    <!-- شاشة الرسالة -->
+    <div class="letter-screen" id="letterScreen">
+      <div class="letter-card">
+        <div class="top-bar">
+          <div class="date-badge">📅 8 / 12</div>
+          <button class="relock-btn" onclick="relock()">قفل الرسالة 🔒</button>
+        </div>
+
+        <div class="recipient">إلى ملوكتيي ❤️</div>
+
+        <div class="message-box">
+          <p class="message-text">
+            في 8/12 احب اقولك ي ملوكتييي اني بحبك اوي اوي اوي و ربنا يخليكي لياا و افضل علي قلبك ديمااا كده و هتفضلي من احلي الناس الي عرفتهم في حياااتييي و الي طلعت بيهااا من السنه دييي و ربنا يخليكي ليااااا ي نور عيني ي ميحرمنيش منك ابدااا اختي و حبيبتي و زميلتيييي و توزنييي
+          </p>
+        </div>
+
+        <div class="signature-box">
+          <div class="signature">حبك ميكييييي 💕</div>
+        </div>
+
+        <button class="love-btn" onclick="celebrateLove(event)">ابعتيلي قلوب 💖</button>
+        <div class="sweet-toast" id="sweetToast"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentCode = "";
+    // الباسورد يقبل 812 أو 0812
+    const validCodes = ["812", "0812"];
+
+    function updateDisplay() {
+      const display = document.getElementById('passcodeDisplay');
+      if (currentCode.length === 0) {
+        display.textContent = "••••";
+        display.style.opacity = "0.5";
+      } else {
+        display.textContent = currentCode;
+        display.style.opacity = "1";
+      }
+    }
+
+    function pressKey(digit) {
+      if (currentCode.length < 6) {
+        currentCode += digit;
+        document.getElementById('errorMsg').textContent = "";
+        updateDisplay();
+        if (validCodes.includes(currentCode)) {
+          setTimeout(checkCode, 250);
+        }
+      }
+    }
+
+    function clearCode() {
+      currentCode = "";
+      document.getElementById('errorMsg').textContent = "";
+      updateDisplay();
+    }
+
+    function checkCode() {
+      const display = document.getElementById('passcodeDisplay');
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (validCodes.includes(currentCode)) {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('envelopeScreen').style.display = 'block';
+        spawnHeartsBurst(window.innerWidth / 2, window.innerHeight / 2, 20);
+      } else {
+        errorMsg.textContent = "الباسورد غلط يا ملوكتي! جربي تاني ❤️";
+        display.classList.remove('shake');
+        void display.offsetWidth;
+        display.classList.add('shake');
+        currentCode = "";
+        setTimeout(updateDisplay, 400);
+      }
+    }
+
+    function toggleHint() {
+      const hint = document.getElementById('hintText');
+      hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function relock() {
+      currentCode = "";
+      updateDisplay();
+      document.getElementById('errorMsg').textContent = "";
+      document.getElementById('letterScreen').style.display = 'none';
+      document.getElementById('envelopeScreen').style.display = 'none';
+      document.getElementById('lockScreen').style.display = 'block';
+    }
+
+    // إنشاء قلوب الخلفية
+    const heartsContainer = document.getElementById('floatingHearts');
+    const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '🌸'];
+
+    function createBgHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('bg-heart');
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+      heart.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 12000);
+    }
+
+    setInterval(createBgHeart, 450);
+    updateDisplay();
+
+    // فتح الرسالة
+    function openLetter() {
+      document.getElementById('envelopeScreen').style.display = 'none';
+      document.getElementById('letterScreen').style.display = 'block';
+      spawnHeartsBurst(window.innerWidth / 2, window.innerHeight / 2, 25);
+    }
+
+    const sweetMessages = [
+      "ربنا يخليكي ليا يا ملوكتيي ❤️",
+      "أحلى حاجة حصلتلي السنة دي 💕",
+      "بحبك أوي أوي يا نور عيني 💖",
+      "ميكي بيحبك قد الدنيا كلها 🥰",
+      "أختي وحبيبتي وتوأم روحي ✨"
+    ];
+    let msgIndex = 0;
+
+    function celebrateLove(e) {
+      const rect = e.target.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      spawnHeartsBurst(x, y, 22);
+
+      const toast = document.getElementById('sweetToast');
+      toast.textContent = sweetMessages[msgIndex];
+      msgIndex = (msgIndex + 1) % sweetMessages.length;
+    }
+
+    function spawnHeartsBurst(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('burst-heart');
+        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 160 + 50;
+        const tx = Math.cos(angle) * distance + 'px';
+        const ty = Math.sin(angle) * distance - 40 + 'px';
+        const rot = (Math.random() * 360 - 180) + 'deg';
+
+        heart.style.setProperty('--tx', tx);
+        heart.style.setProperty('--ty', ty);
+        heart.style.setProperty('--rot', rot);
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1200);
+      }
+    }
+  </script>
+</body>
+</html>
